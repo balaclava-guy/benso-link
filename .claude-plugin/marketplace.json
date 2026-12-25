@@ -1,0 +1,5 @@
+{
+  "name": "benso",
+  "owner": { "name": "Benso" },
+  "plugins": [{ "name": "benso", "source": "./", "description": "Brings Claude's questions to Benso, the desk pet" }]
+}

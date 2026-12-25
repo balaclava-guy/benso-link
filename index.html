@@ -4,17 +4,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Back to Benso</title>
+<title>Benso</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#fff1dc;color:#380e07;font:600 18px/1.45 ui-rounded,"Nunito",system-ui,sans-serif}
 h1{font-size:26px;margin:0}p{margin:0;max-width:22em}
-a{display:inline-block;padding:14px 26px;border:3px solid #380e07;border-radius:14px;background:#ffc93c;color:inherit;text-decoration:none}
+div{display:grid;gap:14px;justify-items:center}code{font:600 15px/1.5 ui-monospace,Menlo,monospace;background:#1d1614;color:#fff1dc;padding:12px 14px;border-radius:10px;max-width:26em;overflow-wrap:anywhere;user-select:all}small{color:#6b564a}
+button{font:inherit;cursor:pointer}:focus-visible{outline:4px solid #58a9d6;outline-offset:2px}
+a,button{display:inline-block;padding:14px 26px;border:3px solid #380e07;border-radius:14px;background:#ffc93c;color:inherit;text-decoration:none}
 [hidden]{display:none}
 </style>
 <img src="benson.gif" width="210" height="93" alt="">
-<h1 id="title">Taking you back to Benso...</h1>
-<p id="text">Your phone needs to be on the same Wi-Fi as him.</p>
+<div id="back">
+<h1>Taking you back to Benso...</h1>
+<p>Your phone needs to be on the same Wi-Fi as him.</p>
 <a id="go" hidden>Take me to Benso</a>
+</div>
+<div id="connect" hidden>
+<h1>Bring Claude's questions to Benso</h1>
+<p>On your Mac, send this to Claude Code. Then start a new chat.</p>
+<code id="say">Please run this for me: claude plugin install benso --marketplace balaclava-guy/benso-link</code>
+<button id="copy">Copy it</button>
+<p>A window with a number opens by itself, and Benso holds up a sign with a number too. If they are the same, click <b>Same number</b> and hold the green button on him.</p>
+<p><small>Your Mac and Benso need to be on the same Wi-Fi. This page keeps nothing and asks for nothing.</small></p>
+</div>
 <script>
 // Spotify only returns people to secure addresses, and a pet on the home Wi-Fi cannot have one.
 // This page hands Spotify's answer straight to him. The answer works once, and only for the pet
@@ -28,8 +40,12 @@ if (to.has("state")) {
   setTimeout(() => { document.getElementById("go").hidden = false; }, 2500);
   location.replace(address);
 } else {
-  document.getElementById("title").textContent = "Nothing to see here";
-  document.getElementById("text").textContent = "Benso uses this page when you connect him to Spotify. Start from his screen.";
+  document.title = "Connect a Mac to Benso";
+  for (const id of ["back", "connect"]) document.getElementById(id).hidden = id === "back";
 }
+document.getElementById("copy").onclick = async (e) => {
+  await navigator.clipboard.writeText(document.getElementById("say").textContent);
+  e.target.textContent = "Copied!";
+};
 </script>
 </html>
